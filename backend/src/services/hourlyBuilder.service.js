@@ -242,6 +242,40 @@ function buildHourlyAdvisorReport({
 
 }
 
+function buildQueueHourlyReport({ productividad, fecha }) {
+
+    const horas = Array.from({ length: 24 }, (_, hora) => ({
+        hora,
+        agentes: 0,
+        llamadasTotales: 0,
+        abandonadasRinging: 0,
+        abandonadasCola: 0
+    }));
+
+    const datosDelDia = productividad.filter(
+        (registro) => registro.fecha === fecha
+    );
+
+    datosDelDia.forEach((registro) => {
+
+        const fila = horas.find(
+            (item) => item.hora === registro.hora
+        );
+
+        if (!fila) return;
+
+        fila.agentes = registro.agentes;
+        fila.llamadasTotales = registro.llamadasTotales;
+        fila.abandonadasRinging = registro.abandonadasRinging;
+        fila.abandonadasCola = registro.abandonadasCola;
+
+    });
+
+    return horas;
+}
+
 module.exports = {
-    buildHourlyReport, buildHourlyAdvisorReport
+    buildHourlyReport,
+    buildHourlyAdvisorReport,
+    buildQueueHourlyReport
 };

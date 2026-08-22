@@ -3,10 +3,15 @@ const { parseInboundHour } = require("../parsers/inboundHour.parser");
 const { parseGoogleHour } = require("../parsers/googleHour.parser");
 const { parseFacebookHour } = require("../parsers/facebookHour.parser");
 const { parseFormsHour } = require("../parsers/formsHour.parser");
-const { buildHourlyReport, buildHourlyAdvisorReport } = require("./hourlyBuilder.service");
+const {
+    buildHourlyReport,
+    buildHourlyAdvisorReport,
+    buildQueueHourlyReport
+} = require("./hourlyBuilder.service");
 const { parsePresentismo } = require("../parsers/presentismo.parser");
 const { parseTurnos } = require("../parsers/turnos.parser");
 const { parseVentas } = require("../parsers/ventas.parser");
+const { parseProductividadHour } = require("../parsers/productividadHour.parser");
 
 
 function normalizeHourlyDate(fecha) {
@@ -45,7 +50,8 @@ const generateHourlyReport = async (fechaSeleccionada) => {
         formsSheet,
         ventasSheet,
         presentismoSheet,
-        turnosSheet
+        turnosSheet,
+        productividadSheet
     ] = await Promise.all([
 
         googleSheetsService.readSheet("Crudo_Inbound!A:Q"),
@@ -60,7 +66,9 @@ const generateHourlyReport = async (fechaSeleccionada) => {
 
         googleSheetsService.readSheet("PRESENTISMO!A:E"),
 
-        googleSheetsService.readSheet("PRESENTISMO!O:P")
+        googleSheetsService.readSheet("PRESENTISMO!O:P"),
+
+        googleSheetsService.readSheet("Productividad!A:H")
 
     ]);
 
@@ -90,6 +98,8 @@ const generateHourlyReport = async (fechaSeleccionada) => {
     const presentismo = parsePresentismo(presentismoSheet);
 
     const turnos = parseTurnos(turnosSheet);
+
+    const productividad = parseProductividadHour(productividadSheet);
 
     const fechas = [
         ...new Set([
@@ -161,23 +171,20 @@ const generateHourlyReport = async (fechaSeleccionada) => {
 
     });
 
-    console.log({
-        fecha: fechaFinal,
-        fechas: fechas.length,
-        grafico: grafico.length,
-        asesores: asesores.length
+    const cola = buildQueueHourlyReport({
+        productividad: productividad.registros,
+        fecha: fechaFinal
     });
 
+    const totalesCola = productividad.totales;
+
     return {
-
         fecha: fechaFinal,
-
         fechas,
-
         grafico,
-
-        asesores
-
+        asesores,
+        cola,
+        totalesCola
     };
 
 };

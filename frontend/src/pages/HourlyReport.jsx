@@ -12,6 +12,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import AdvisorTable from "../components/hourly/AdvisorTable";
 import AdvisorDetail from "../components/hourly/AdvisorDetail";
 import HourlySummaryTable from "../components/hourly/HourlySummaryTable";
+import QueueHourlyTable from "../components/hourly/QueueHourlyTable";
 import LoadingScreen from "../components/LoadingScreen";
 import "../styles/LoadingScreen.css";;
 
@@ -133,6 +134,16 @@ function HourlyReport() {
                 />
 
             </div>
+
+            <h2 className="hourly-section-title">
+                Cola y llamadas abandonadas
+            </h2>
+
+            <QueueHourlyTable
+                cola={data?.cola || []}
+                totalesCola={data?.totalesCola || []}
+                fecha={data?.fecha}
+            />
 
         </div>
     );
