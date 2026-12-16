@@ -135,7 +135,7 @@ function MonthlyReport() {
 
                 </div>
 
-            </div>
+            </div> 
 
             <div className="monthly-advisor-section">
 

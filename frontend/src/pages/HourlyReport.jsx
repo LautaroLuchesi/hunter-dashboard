@@ -120,7 +120,7 @@ function HourlyReport() {
                 </div>
 
             </div>
-
+ 
             <div className="advisor-section">
 
                 <AdvisorTable
@@ -135,15 +135,19 @@ function HourlyReport() {
 
             </div>
 
-            <h2 className="hourly-section-title">
-                Cola y llamadas abandonadas
-            </h2>
+            <div className="queue-hourly-section">
 
-            <QueueHourlyTable
-                cola={data?.cola || []}
-                totalesCola={data?.totalesCola || []}
-                fecha={data?.fecha}
-            />
+                <h2 className="queue-hourly-section-title">
+                    Cola y llamadas abandonadas
+                </h2>
+
+                <QueueHourlyTable
+                    cola={data?.cola || []}
+                    totalesCola={data?.totalesCola || []}
+                    fecha={data?.fecha}
+                />
+
+            </div>
 
         </div>
     );

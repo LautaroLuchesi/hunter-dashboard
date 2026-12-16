@@ -22,17 +22,8 @@
    HEADER
 ========================= */
 
-.monthly-summary-table-header {
-    display: grid;
-
-    grid-template-columns:
-        1.2fr 1.3fr 1.1fr 1.1fr 1.2fr 1.4fr 0.8fr 1.1fr;
-
-    align-items: center;
-}
-
+.monthly-summary-table-header,
 .monthly-summary-row {
-
     display: grid;
 
     grid-template-columns:
@@ -40,7 +31,6 @@
 
     align-items: center;
 }
-
 
 .monthly-summary-table-header {
 

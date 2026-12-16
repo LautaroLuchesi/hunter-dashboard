@@ -14,7 +14,7 @@
 }
 
 .queue-hourly-table thead th {
-    background: #155b9f;
+    background: #1f3f96;
     color: #ffffff;
     font-weight: 700;
     font-size: 13px;
@@ -31,7 +31,7 @@
     vertical-align: middle;
     font-size: 13px;
     font-weight: 500;
-    color: #1f2937;
+    color: #1f3f96;
     border-bottom: 1px solid #e2e8f0;
 }
 
@@ -74,6 +74,32 @@
 .queue-hourly-table tbody td:nth-child(4),
 .queue-hourly-table tbody td:nth-child(5) {
     font-weight: 600;
+}
+
+.queue-hourly-section {
+    margin-top: 32px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d6dee9;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.queue-hourly-section:hover {
+    box-shadow: 0 6px 18px rgba(21, 91, 159, 0.14);
+    transform: translateY(-1px);
+}
+
+.queue-hourly-section-title {
+    margin: 0 0 16px 0;
+    color: #1f3f96;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
 
 /* Responsive */
