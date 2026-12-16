@@ -18,6 +18,7 @@ import {
 } from "react-icons/fi";
 
 import "../../styles/monthly/MonthlyAdvisorDetail.css";
+import { obtenerDiaSemana } from "../../utils/dateUtils";
 
 
 function MonthlyAdvisorDetail({ asesor }) {
@@ -37,31 +38,6 @@ function MonthlyAdvisorDetail({ asesor }) {
                 ? actual
                 : max
     );
-
-
-    const obtenerDiaSemana = (fecha) => {
-
-        const [dia, mes, anio] = fecha.split("/");
-
-        const date = new Date(
-            Number(anio),
-            Number(mes) - 1,
-            Number(dia)
-        );
-
-        const dias = [
-            "domingo",
-            "lunes",
-            "martes",
-            "miércoles",
-            "jueves",
-            "viernes",
-            "sábado"
-        ];
-
-        return dias[date.getDay()];
-
-    };
 
 
     const datosGrafico = asesor.dias.map((dia) => ({

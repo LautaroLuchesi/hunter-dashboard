@@ -23,3 +23,25 @@ export function parseDate(fecha) {
     return new Date(fecha);
 
 }
+
+export function obtenerDiaSemana(fecha) {
+    if (!fecha) return "";
+    const [dia, mes, anio] = fecha.split("/");
+    const fechaObj = new Date(
+        Number(anio),
+        Number(mes) - 1,
+        Number(dia)
+    );
+
+    const dias = [
+        "domingo",
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado"
+    ];
+
+    return dias[fechaObj.getDay()];
+}

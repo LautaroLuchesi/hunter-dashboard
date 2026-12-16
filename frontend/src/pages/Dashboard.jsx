@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useReport } from "../hooks/useReport";
 import DateSelector from "../components/DateSelector";
 import AdvisorTable from "../components/AdvisorTable";
@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "../components/layout/Header";
 import { FiBarChart2 } from "react-icons/fi";
 import LoadingScreen from "../components/LoadingScreen";
+import ReportError from "../components/ReportError";
 import "../styles/LoadingScreen.css";
 
 function Dashboard() {
@@ -22,6 +23,7 @@ function Dashboard() {
     const navigate = useNavigate();
 
     const [fechaSeleccionada, setFechaSeleccionada] = useState("");
+    const [retryKey, setRetryKey] = useState(0);
 
     const {
         fechas,
@@ -30,9 +32,9 @@ function Dashboard() {
         loading,
         error,
         presentismo
-    } = useReport(fechaSeleccionada);
+    } = useReport(fechaSeleccionada, retryKey);
 
-    const asesoresAgrupados = agruparAsesores(asesores);
+    const asesoresAgrupados = useMemo(() => agruparAsesores(asesores), [asesores]);
 
     useEffect(() => {
 
@@ -47,7 +49,7 @@ function Dashboard() {
     }
 
     if (error) {
-        return <h2>Error al cargar los datos.</h2>;
+        return <ReportError error={error} onRetry={() => setRetryKey((key) => key + 1)} title="No pudimos cargar el dashboard" />;
     }
 
     return (

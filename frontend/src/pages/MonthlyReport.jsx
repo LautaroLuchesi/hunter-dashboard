@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { getMonthlyReport } from "../api/monthlyReport";
+import { useAsyncReport } from "../hooks/useAsyncReport";
 
 import "../styles/monthly/MonthlyReport.css";
 
@@ -12,6 +13,7 @@ import MonthlySummaryTable from "../components/monthly/MonthlySummaryTable";
 import MonthlyChart from "../components/monthly/MonthlyChart";
 
 import LoadingScreen from "../components/LoadingScreen";
+import ReportError from "../components/ReportError";
 import "../styles/LoadingScreen.css";
 
 import MonthlyAdvisorTable from "../components/monthly/MonthlyAdvisorTable";
@@ -20,49 +22,31 @@ import MonthlyAdvisorDetail from "../components/monthly/MonthlyAdvisorDetail";
 
 function MonthlyReport() {
 
-    const [data, setData] = useState(null);
     const [mesSeleccionado, setMesSeleccionado] = useState(null);
     const [asesorSeleccionado, setAsesorSeleccionado] = useState(null);
 
+    const {
+        data,
+        loading,
+        error,
+        retry
+    } = useAsyncReport(getMonthlyReport, mesSeleccionado);
 
     useEffect(() => {
-
-        async function cargarDatos() {
-
-            try {
-
-                const reporte =
-                    await getMonthlyReport(mesSeleccionado);
-
-                setData(reporte);
-
-                if (reporte.asesores?.length) {
-
-                    setAsesorSeleccionado(
-                        reporte.asesores[0]
-                    );
-
-                }
-
-            } catch (error) {
-
-                console.error(
-                    "Error cargando reporte mensual:",
-                    error
-                );
-
-            }
-
+        if (data?.asesores?.length) {
+            setAsesorSeleccionado(data.asesores[0]);
         }
+    }, [data]);
 
-        cargarDatos();
-
-    }, [mesSeleccionado]);
-
-
-    if (!data) {
-        return <LoadingScreen />;
+    if (loading && !data) {
+        return <LoadingScreen text="Cargando reporte mensual" description="Estamos preparando el resumen del mes." />;
     }
+
+    if (error) {
+        return <ReportError error={error} onRetry={retry} title="No pudimos cargar el reporte mensual" />;
+    }
+
+    if (!data) return null;
 
 
     return (
@@ -135,7 +119,7 @@ function MonthlyReport() {
 
                 </div>
 
-            </div> 
+            </div>
 
             <div className="monthly-advisor-section">
 

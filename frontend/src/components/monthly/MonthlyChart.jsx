@@ -12,31 +12,9 @@ import {
 import "../../styles/monthly/MonthlyChart.css";
 
 import MonthlyTooltip from "./MonthlyTooltip";
+import { obtenerDiaSemana } from "../../utils/dateUtils";
 
 function MonthlyChart({ data }) {
-
-    const obtenerDiaSemana = (fecha) => {
-
-        const [dia, mes, anio] = fecha.split("/");
-
-        const fechaObj = new Date(
-            Number(anio),
-            Number(mes) - 1,
-            Number(dia)
-        );
-
-        const dias = [
-            "domingo",
-            "lunes",
-            "martes",
-            "miércoles",
-            "jueves",
-            "viernes",
-            "sábado"
-        ];
-
-        return dias[fechaObj.getDay()];
-    };
 
 
     const datosGrafico = data.map(item => ({

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { getHourlyReport } from "../api/hourlyReport";
+import { useAsyncReport } from "../hooks/useAsyncReport";
 import "../styles/hourly/HourlyReport.css";
 import "../styles/hourly/HourlyCards.css";
 import "../styles/hourly/HourlyHeader.css";
@@ -14,45 +15,36 @@ import AdvisorDetail from "../components/hourly/AdvisorDetail";
 import HourlySummaryTable from "../components/hourly/HourlySummaryTable";
 import QueueHourlyTable from "../components/hourly/QueueHourlyTable";
 import LoadingScreen from "../components/LoadingScreen";
-import "../styles/LoadingScreen.css";;
+import ReportError from "../components/ReportError";
+import "../styles/LoadingScreen.css";
 
 function HourlyReport() {
 
-    const [data, setData] = useState(null);
     const [fechaSeleccionada, setFechaSeleccionada] = useState(null);
     const [asesorSeleccionado, setAsesorSeleccionado] = useState(null);
 
+    const {
+        data,
+        loading,
+        error,
+        retry
+    } = useAsyncReport(getHourlyReport, fechaSeleccionada);
+
     useEffect(() => {
-
-        async function cargarDatos() {
-
-            try {
-
-                const reporte = await getHourlyReport(fechaSeleccionada);
-
-                setData(reporte);
-
-                if (reporte.asesores?.length) {
-
-                    setAsesorSeleccionado(reporte.asesores[0]);
-
-                }
-
-            } catch (error) {
-
-                console.error(error);
-
-            }
-
+        if (data?.asesores?.length) {
+            setAsesorSeleccionado(data.asesores[0]);
         }
+    }, [data]);
 
-        cargarDatos();
-
-    }, [fechaSeleccionada]);
-
-    if (!data) {
-        return <LoadingScreen />;
+    if (loading && !data) {
+        return <LoadingScreen text="Cargando reporte por hora" description="Estamos consultando los datos de la campaña." />;
     }
+
+    if (error) {
+        return <ReportError error={error} onRetry={retry} title="No pudimos cargar el reporte por hora" />;
+    }
+
+    if (!data) return null;
 
     return (
 
