@@ -109,7 +109,7 @@
     display: grid;
 
     grid-template-columns:
-        minmax(500px, 1fr)
+        minmax(560px, 1fr)
         minmax(0, 1.8fr);
 
     gap: 20px;
@@ -124,7 +124,7 @@
 
 .monthly-daily-table {
 
-    margin-top: 35px;
+    margin-top: 30px;
     min-width: 0;
     width: 100%;
 
@@ -148,7 +148,7 @@
 
 .monthly-daily-chart {
 
-    margin-top: 35px;
+    margin-top: 30px;
     min-width: 0;
     width: 100%;
 
@@ -184,6 +184,59 @@
 
     min-width: 0;
 
+}
+
+.monthly-daily-title h2 {
+    margin: 0;
+
+    color: #21439d;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.4px;
+}
+
+.monthly-daily-title h2::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 5px;
+    height: 28px;
+
+    background: #2954d1;
+
+    border-radius: 4px;
+
+    margin-right: 10px;
+
+    vertical-align: -5px;
+}
+
+.monthly-daily-title {
+    margin: 0;
+
+    color: #21439d;
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    letter-spacing: -0.4px;
+
+    padding: 20px;
+}
+
+.monthly-daily-title p {
+    margin: 6px 0 0 15px;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    font-weight: 400;
 }
 
 

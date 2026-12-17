@@ -1,0 +1,128 @@
+.queue-hourly-table-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d6dee9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.queue-hourly-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.queue-hourly-table thead th {
+    background: #1f3f96;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+    vertical-align: middle;
+    padding: 11px 8px;
+    border: none;
+}
+
+.queue-hourly-table tbody td {
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1f3f96;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.queue-hourly-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.queue-hourly-table tbody tr:hover {
+    background: #f1f6fb;
+}
+
+/* Hora */
+.queue-hourly-table th:first-child,
+.queue-hourly-table td:first-child {
+    width: 11%;
+    font-weight: 700;
+}
+
+/* Agentes */
+.queue-hourly-table th:nth-child(2),
+.queue-hourly-table td:nth-child(2) {
+    width: 18%;
+}
+
+/* Llamadas */
+.queue-hourly-table th:nth-child(3),
+.queue-hourly-table td:nth-child(3) {
+    width: 17%;
+}
+
+/* Abandonadas */
+.queue-hourly-table th:nth-child(4),
+.queue-hourly-table td:nth-child(4),
+.queue-hourly-table th:nth-child(5),
+.queue-hourly-table td:nth-child(5) {
+    width: 27%;
+}
+
+/* Valores de abandono */
+.queue-hourly-table tbody td:nth-child(4),
+.queue-hourly-table tbody td:nth-child(5) {
+    font-weight: 600;
+}
+
+.queue-hourly-section {
+    margin-top: 32px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d6dee9;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.queue-hourly-section:hover {
+    box-shadow: 0 6px 18px rgba(21, 91, 159, 0.14);
+    transform: translateY(-1px);
+}
+
+.queue-hourly-section-title {
+    margin: 0 0 16px 0;
+    color: #1f3f96;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .queue-hourly-table thead th {
+        font-size: 12px;
+        padding: 9px 6px;
+    }
+
+    .queue-hourly-table tbody td {
+        font-size: 12px;
+        padding: 7px 5px;
+    }
+}
+
+@media (max-width: 600px) {
+    .queue-hourly-table thead th {
+        font-size: 10px;
+        padding: 7px 3px;
+    }
+
+    .queue-hourly-table tbody td {
+        font-size: 10px;
+        padding: 6px 2px;
+    }
+}

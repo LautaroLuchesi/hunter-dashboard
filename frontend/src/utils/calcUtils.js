@@ -39,3 +39,21 @@ export function obtenerColorConversion(conversion) {
     return "conv-baja";
 
 }
+
+export const redondearAgentesPromedio = (valor) => {
+    const numero = Number(valor);
+
+    if (!Number.isFinite(numero)) {
+        return 0;
+    }
+
+    return Math.round(numero);
+};
+
+export const tieneActividadCola = (registro) => {
+    return (
+        Number(registro?.llamadasTotales) > 0 ||
+        Number(registro?.abandonadasRinging) > 0 ||
+        Number(registro?.abandonadasCola) > 0
+    );
+};

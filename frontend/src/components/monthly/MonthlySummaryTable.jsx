@@ -11,31 +11,31 @@ function MonthlySummaryTable({ data }) {
                     Fecha
                 </span>
 
-                <span className="hourly-summary-header-asesores">
+                <span className="monthly-summary-header-asesores">
                     Asesores
                 </span>
 
-                <span className="hourly-summary-header-inbound">
+                <span className="monthly-summary-header-inbound">
                     Inbound
                 </span>
 
-                <span className="hourly-summary-header-google">
+                <span className="monthly-summary-header-google">
                     Google
                 </span>
 
-                <span className="hourly-summary-header-facebook">
+                <span className="monthly-summary-header-facebook">
                     Facebook
                 </span>
 
-                <span className="hourly-summary-header-botmaker">
+                <span className="monthly-summary-header-botmaker">
                     Botmaker
                 </span>
 
-                <span className="hourly-summary-header-forms">
+                <span className="monthly-summary-header-forms">
                     Forms
                 </span>
 
-                <span className="hourly-summary-header-totales">
+                <span className="monthly-summary-header-totales">
                     Totales
                 </span>
 
@@ -69,7 +69,7 @@ function MonthlySummaryTable({ data }) {
                         <span className="monthly-summary-facebook">
                             {item.facebook}
                         </span>
- 
+
                         <span className="monthly-summary-botmaker">
                             {item.botmaker}
                         </span>

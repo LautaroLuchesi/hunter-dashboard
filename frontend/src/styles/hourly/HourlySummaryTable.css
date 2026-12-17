@@ -1,7 +1,7 @@
 .hourly-chart-summary {
     display: grid;
 
-    grid-template-columns: 500px minmax(0, 1fr);
+    grid-template-columns: 530px minmax(0, 1fr);
 
     gap: 20px;
 
@@ -13,7 +13,7 @@
 
     min-height: 560px;
 }
-
+ 
 .hourly-summary-container {
     min-width: 0;
     height: 100%;
@@ -41,23 +41,14 @@
 .hourly-summary-row {
     display: grid;
 
-    /*
-        Hora | Asesores | Inbound | Google |
-        Facebook | Botmaker | Forms | Totales
-    */
     grid-template-columns:
-    1.1fr
-    1.3fr
-    1.1fr
-    1.1fr
-    1.2fr
-    1.4fr
-    0.8fr
-    1.1fr;
+        0.8fr 0.8fr 1.1fr 0.7fr 1.1fr 1.0fr 0.8fr 0.8fr;
 
     align-items: center;
 
     box-sizing: border-box;
+
+    width: 100%;
 }
 
 .hourly-summary-table-header {
@@ -70,13 +61,14 @@
     font-size: 12px;
     line-height: 1.15;
 
-    font-weight: 700;
+    font-weight: 700; 
 
     text-align: center;
 
-    padding: 0 3px;
+    padding: 0 4px;
 
     box-sizing: border-box;
+    
 }
 
 .hourly-summary-table-header span {
@@ -92,10 +84,13 @@
 }
 
 .hourly-summary-table-body {
+
     flex: 1;
 
     overflow-y: auto;
     overflow-x: hidden;
+
+    scrollbar-gutter: stable;
 }
 
 .hourly-summary-row {
