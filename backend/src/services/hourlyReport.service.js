@@ -68,7 +68,13 @@ const generateHourlyReport = async (fechaSeleccionada) => {
 
         googleSheetsService.readSheet("PRESENTISMO!O:P"),
 
-        googleSheetsService.readSheet("Productividad!A:H")
+        googleSheetsService.readSheet("Productividad!A:H").catch((err) => {
+            const msg = err.message || "";
+            if (msg.includes("Unable to parse range") || msg.includes("Requested entity was not found")) {
+                return [];
+            }
+            throw err;
+        })
 
     ]);
 
